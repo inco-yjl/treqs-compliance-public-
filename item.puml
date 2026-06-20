@@ -1,0 +1,105 @@
+@startuml
+map "**# ISO 26262 Part 8 Requirements**" as e0308c7e592711f18f532811a89e7a4a {
+uid => ""e0308c7e592711f18f532811a89e7a4a""
+type => //standard//
+location => compliance\iso-26262\part-8\requirements.md:1
+}
+map "**## 7 Configuration management**" as a133ff18592811f1a0382811a89e7a4a {
+uid => ""a133ff18592811f1a0382811a89e7a4a""
+type => //clause//
+location => compliance\iso-26262\part-8\requirements.md:273
+}
+a133ff18592811f1a0382811a89e7a4a --> e0308c7e592711f18f532811a89e7a4a : from
+map "**#### 7.5.1 Configuration management plan **" as a0e8a711ee5411ef8b362811a89e7a4a {
+uid => ""a0e8a711ee5411ef8b362811a89e7a4a""
+type => //abstractBoundaryObj//
+location => compliance\iso-26262\part-8\requirements.md:338
+}
+a0e8a711ee5411ef8b362811a89e7a4a --> a133ff18592811f1a0382811a89e7a4a : derivedFrom
+map "**## 8 Change management**" as 03a34fb9592911f18f822811a89e7a4a {
+uid => ""03a34fb9592911f18f822811a89e7a4a""
+type => //clause//
+location => compliance\iso-26262\part-8\requirements.md:345
+}
+03a34fb9592911f18f822811a89e7a4a --> e0308c7e592711f18f532811a89e7a4a : from
+map "**#### 8.5.1 Change management plan**" as 5fbb1ac1ee5711efabf62811a89e7a4a {
+uid => ""5fbb1ac1ee5711efabf62811a89e7a4a""
+type => //abstractBoundaryObj//
+location => compliance\iso-26262\part-8\requirements.md:488
+}
+5fbb1ac1ee5711efabf62811a89e7a4a --> 03a34fb9592911f18f822811a89e7a4a : derivedFrom
+map "**#### 8.5.2 Change request**" as 68ca42a5ee5711ef8a722811a89e7a4a {
+uid => ""68ca42a5ee5711ef8a722811a89e7a4a""
+type => //abstractBoundaryObj//
+location => compliance\iso-26262\part-8\requirements.md:494
+}
+68ca42a5ee5711ef8a722811a89e7a4a --> 03a34fb9592911f18f822811a89e7a4a : derivedFrom
+map "**#### 8.5.3 Impact analysis and change request plan**" as 743db70bee5711efbb492811a89e7a4a {
+uid => ""743db70bee5711efbb492811a89e7a4a""
+type => //abstractBoundaryObj//
+location => compliance\iso-26262\part-8\requirements.md:501
+}
+743db70bee5711efbb492811a89e7a4a --> 03a34fb9592911f18f822811a89e7a4a : derivedFrom
+map "**#### 8.5.4 Change report**" as 7eb55046ee5711efb15f2811a89e7a4a {
+uid => ""7eb55046ee5711efb15f2811a89e7a4a""
+type => //abstractBoundaryObj//
+location => compliance\iso-26262\part-8\requirements.md:507
+}
+7eb55046ee5711efb15f2811a89e7a4a --> 03a34fb9592911f18f822811a89e7a4a : derivedFrom
+map "**        ### Requirements for configManagementPlan (systemBO)**" as 81c89f38592911f193da2811a89e7a4a {
+uid => ""81c89f38592911f193da2811a89e7a4a""
+type => //compl.requirement//
+location => compliance\iso-26262\part-8\rules.py:2
+}
+81c89f38592911f193da2811a89e7a4a --> a133ff18592811f1a0382811a89e7a4a : derivedFrom
+map "**        ### Requirements for changeRequest (systemBO)**" as e98e3c29592911f1abbc2811a89e7a4a {
+uid => ""e98e3c29592911f1abbc2811a89e7a4a""
+type => //compl.requirement//
+location => compliance\iso-26262\part-8\rules.py:14
+}
+e98e3c29592911f1abbc2811a89e7a4a --> 03a34fb9592911f18f822811a89e7a4a : derivedFrom
+map "**        ### Requirements for changeRequestAnalysis (systemBO)**" as f60abd0c592911f191352811a89e7a4a {
+uid => ""f60abd0c592911f191352811a89e7a4a""
+type => //compl.requirement//
+location => compliance\iso-26262\part-8\rules.py:28
+}
+f60abd0c592911f191352811a89e7a4a --> 03a34fb9592911f18f822811a89e7a4a : derivedFrom
+map "**## Change Request 1 Doc**" as fc5fca1b596011f186332811a89e7a4a {
+uid => ""fc5fca1b596011f186332811a89e7a4a""
+type => //systemLevelBoundaryObj//
+location => compliance\iso-26262\part-8\workitems\ChangeDoc.md:2
+}
+fc5fca1b596011f186332811a89e7a4a --> cd3071a4595d11f1b5ee2811a89e7a4a : address
+fc5fca1b596011f186332811a89e7a4a --> 7eb55046ee5711efb15f2811a89e7a4a : relatesTo
+map "**# Configuration Management Plan**" as 564367323e0311f190582811a89e7a4a {
+uid => ""564367323e0311f190582811a89e7a4a""
+type => //systemLevelBoundaryObj//
+location => compliance\iso-26262\part-8\workitems\CM_plan.md:4
+}
+564367323e0311f190582811a89e7a4a --> a0e8a711ee5411ef8b362811a89e7a4a : relatesTo
+map "**# Change Request**" as 6f14fe563f0311f1ad732811a89e7a4a {
+uid => ""6f14fe563f0311f1ad732811a89e7a4a""
+type => //systemLevelBoundaryObj//
+location => compliance\iso-26262\part-8\workitems\CR1.md:1
+}
+6f14fe563f0311f1ad732811a89e7a4a --> 68ca42a5ee5711ef8a722811a89e7a4a : relatesTo
+map "**# Change Request Analysis**" as cd3071a4595d11f1b5ee2811a89e7a4a {
+uid => ""cd3071a4595d11f1b5ee2811a89e7a4a""
+type => //systemLevelBoundaryObj//
+location => compliance\iso-26262\part-8\workitems\CR1_analysis.md:1
+}
+cd3071a4595d11f1b5ee2811a89e7a4a --> 6f14fe563f0311f1ad732811a89e7a4a : address
+cd3071a4595d11f1b5ee2811a89e7a4a --> 743db70bee5711efbb492811a89e7a4a : relatesTo
+map "**# Change Request 2**" as 103dff9b431a11f198462811a89e7a4a {
+uid => ""103dff9b431a11f198462811a89e7a4a""
+type => //systemLevelBoundaryObj//
+location => compliance\iso-26262\part-8\workitems\CR2.md:1
+}
+103dff9b431a11f198462811a89e7a4a --> 68ca42a5ee5711ef8a722811a89e7a4a : relatesTo
+map "**# Change Request Analysis**" as 6e1a9cb5596511f19f342811a89e7a4a {
+uid => ""6e1a9cb5596511f19f342811a89e7a4a""
+type => //systemLevelBoundaryObj//
+location => compliance\iso-26262\part-8\workitems\CR2_analysis.md:1
+}
+6e1a9cb5596511f19f342811a89e7a4a --> 743db70bee5711efbb492811a89e7a4a : relatesTo
+@enduml

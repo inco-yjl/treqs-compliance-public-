@@ -1,0 +1,14 @@
+### {label}
+
+|TAG:        |{label}      |
+|------------|-------------|
+|PLAN:       |TBD          |
+|SCALE:      |TBD          |
+|MUST:       |TBD          |
+|STRETCH:    |TBD          |
+|WISH:       |TBD          |
+|RECORD:     |TBD          |
+|TREND:      |TBD          |
+|STAKEHOLDER:|TBD          |
+|AUTHORITY:  |TBD          |
+|DEFINED:    |TBD          |

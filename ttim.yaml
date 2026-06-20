@@ -1,0 +1,33 @@
+---
+name: T-Reqs Compliance Type and Trace Information Model (TTIM)
+version: 0.0.1
+description: Defines element types and links that can be used in the treqs-compliance project. Serves as an example for other projects.
+author: Jinlu Yu, Eric Knauss
+types:
+  # A specific governing document for our system under development
+  - name: standard
+  outlinks: []
+  # A thing required by a standard
+  - name: clause
+  outlinks: 
+  - type: from
+    target: standard
+    required: 'true'
+  - name: compl.requirement
+  outlinks: 
+  - type: derivedFrom
+    target: clause
+  # An artifact required by a standard
+  - name: abstractBoundaryObj
+  outlinks: 
+  - type: derivedFrom
+    target: clause
+  # An artifact in our system development repo that corresponds to an abstract boundary object
+  - name: systemLevelBoundaryObj
+  outlinks: 
+    - type: relatesTo
+      target: abstractBoundaryObj
+    - type: address
+      target: systemLevelBoundaryObj
+
+

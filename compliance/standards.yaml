@@ -1,0 +1,10 @@
+name:  Standards Defined in Treqs
+version: 0.0.1
+description: 
+author: 
+
+standards:
+- name: ISO 26262
+  part: 6
+  filePath: './compliance/iso-26262/part-6'
+

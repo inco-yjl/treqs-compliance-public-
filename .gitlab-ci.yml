@@ -1,0 +1,128 @@
+image: "python:3.13"
+
+# Change pip's cache directory to be inside the project directory since we can
+# only cache local items.
+variables:
+  PIP_CACHE_DIR: "$CI_PROJECT_DIR/.cache/pip"
+
+# Pip's cache doesn't store the python packages
+# https://pip.pypa.io/en/stable/reference/pip_install/#caching
+#
+# If you want to also cache the installed packages, you have to install
+# them in a virtualenv and cache it as well.
+cache:
+  paths:
+    - .cache/pip
+    - venv/
+
+before_script:
+  - python -V # Print out python version for debugging
+  - pip install virtualenv
+  - rm -rf venv # Remove any existing virtual environment to ensure a clean state
+  - virtualenv venv
+  - source venv/bin/activate
+  - export PYTHONPATH="$PYTHONPATH:."
+  - pip install -e .[dev] # Installing development dependencies (coverage) as well
+
+stages:
+  - build
+  - style
+  - test
+  - check
+  - deploy
+
+build-codebase:
+  stage: build
+  script:
+    - apt-get update -qy
+    - apt-get install -y python3-dev python3-pip
+    - echo "Build stage completed"
+
+style-check:
+  stage: style
+  script:
+    - pip install ruff
+    - ruff check .
+    - ruff format --check .
+  allow_failure: true # Set to false once codebase is compliant
+
+test-treqs:
+  stage: test
+  script:
+    - apt-get update -qy
+    - apt-get install -y default-jre
+    - java -version
+    - coverage run -m unittest discover
+    - coverage report -m --omit='*/venv/*','tests/*'
+    - coverage xml
+  artifacts:
+    reports:
+      coverage_report:
+        coverage_format: cobertura
+        path: coverage.xml
+  coverage: '/^TOTAL.+?(\d+\%)$/'
+
+treqs-check:
+  stage: check
+  script:
+    - treqs --version
+    - treqs check --verbose
+
+.setup-version: &setup-version |
+  # If PR, append dev version
+  if [ "$CI_PIPELINE_SOURCE" = "merge_request_event" ]; then
+    VERSION=$(python -c "from treqs_compliance._version import __version__; print(f'{__version__}.dev${CI_PIPELINE_IID}')")
+    echo "__version__ = '$VERSION'" > treqs/_version.py
+  fi
+
+deploy-testpypi:
+  stage: deploy
+  script:
+    - *setup-version # Use the version setup anchor
+    - sed -i '/treqsext_gitlab @ file:extensions\/treqsext_gitlab/d' setup.py
+    - pip install build twine
+    - python -m build
+    - TWINE_PASSWORD=${TESTPYPI_TOKEN} TWINE_USERNAME=__token__ python -m twine upload --verbose --repository testpypi dist/*
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+
+deploy-pypi:
+  stage: deploy
+  script:
+    - sed -i '/treqsext_gitlab @ file:extensions\/treqsext_gitlab/d' setup.py
+    - pip install build twine
+    - python -m build
+    - TWINE_PASSWORD=${PYPI_TOKEN} TWINE_USERNAME=__token__ python -m twine upload --verbose dist/*
+  rules:
+    - if: $CI_COMMIT_TAG =~ /^v\d+\.\d+\.\d+$/  # Only trigger on version tags like v1.90.31
+  environment:
+    name: pypi
+
+deploy-gitlab-extension-testpypi:
+  stage: deploy
+  script:
+    - cd extensions/treqsext_gitlab
+    - |
+      if [ "$CI_PIPELINE_SOURCE" = "merge_request_event" ]; then
+        VERSION=$(python -c "import sys; sys.path.insert(0, '../../treqs'); from _version import __version__; print(f'{__version__}.dev${CI_PIPELINE_IID}')")
+        sed -i "s/version=\"0.1.0\"/version=\"$VERSION\"/" setup.py
+      fi
+    - pip install build twine
+    - python -m build
+    - TWINE_PASSWORD=${TESTPYPI_TOKEN} TWINE_USERNAME=__token__ python -m twine upload --verbose --repository testpypi dist/*
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+
+deploy-gitlab-extension-pypi:
+  stage: deploy
+  script:
+    - cd extensions/treqsext_gitlab
+    - pip install build twine
+    - python -m build
+    - TWINE_PASSWORD=${PYPI_TOKEN} TWINE_USERNAME=__token__ python -m twine upload --verbose dist/*
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+      changes:
+        - extensions/treqsext_gitlab/setup.py
+  environment:
+    name: pypi-gitlab-extension

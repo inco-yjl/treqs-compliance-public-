@@ -1,0 +1,16 @@
+report
+*.egg-info/
+treqs.egg-info/
+treqs_ng.egg-info/
+treqs/treqs.egg-info/
+>>>>>>> master
+treqs/__pycache__/*
+tests/__pycache__/*
+treqs_env/
+.venv/
+.DS_Store
+**/*.swp
+.vscode/
+*.py[cod]
+.coverage
+gen/1-create-reqts.md
